@@ -3,7 +3,7 @@ import { defineManifest } from '@crxjs/vite-plugin';
 export default defineManifest({
   manifest_version: 3,
   name: 'Aire',
-  version: '1.0.3',
+  version: '1.0.4',
   description: 'A calm breathing overlay on the page you are on. No account needed.',
   action: {
     default_title: 'Aire',
@@ -27,8 +27,8 @@ export default defineManifest({
   commands: {
     _execute_action: {
       suggested_key: {
-        default: 'Ctrl+Shift+A',
-        mac: 'Command+Shift+A',
+        default: 'Alt+Shift+A',
+        mac: 'Alt+Shift+A',
       },
       description: 'Open Aire',
     },

@@ -15,20 +15,24 @@ function key(partial: Partial<KeyboardEvent>): KeyboardEvent {
 }
 
 describe('isOpenShortcut', () => {
-  it('matches Command+Shift+A on Mac', () => {
-    expect(isOpenShortcut(key({ metaKey: true, shiftKey: true, code: 'KeyA', key: 'a' }))).toBe(true);
+  it('matches Alt+Shift+A', () => {
+    expect(isOpenShortcut(key({ altKey: true, shiftKey: true, code: 'KeyA', key: 'a' }))).toBe(true);
   });
 
-  it('matches Ctrl+Shift+A on Windows', () => {
-    expect(isOpenShortcut(key({ ctrlKey: true, shiftKey: true, code: 'KeyA', key: 'A' }))).toBe(true);
+  it('matches Option+Shift+A on Mac even if the key is Å', () => {
+    expect(isOpenShortcut(key({ altKey: true, shiftKey: true, code: 'KeyA', key: 'Å' }))).toBe(true);
   });
 
-  it('ignores Command+A without Shift', () => {
-    expect(isOpenShortcut(key({ metaKey: true, code: 'KeyA', key: 'a' }))).toBe(false);
+  it('ignores Command+Shift+A', () => {
+    expect(isOpenShortcut(key({ metaKey: true, shiftKey: true, code: 'KeyA', key: 'a' }))).toBe(false);
+  });
+
+  it('ignores Alt+A without Shift', () => {
+    expect(isOpenShortcut(key({ altKey: true, code: 'KeyA', key: 'a' }))).toBe(false);
   });
 
   it('ignores repeats and other keys', () => {
-    expect(isOpenShortcut(key({ metaKey: true, shiftKey: true, repeat: true, code: 'KeyA', key: 'a' }))).toBe(false);
-    expect(isOpenShortcut(key({ metaKey: true, shiftKey: true, code: 'KeyB', key: 'b' }))).toBe(false);
+    expect(isOpenShortcut(key({ altKey: true, shiftKey: true, repeat: true, code: 'KeyA', key: 'a' }))).toBe(false);
+    expect(isOpenShortcut(key({ altKey: true, shiftKey: true, code: 'KeyB', key: 'b' }))).toBe(false);
   });
 });

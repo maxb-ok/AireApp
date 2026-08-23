@@ -34,7 +34,7 @@ A calm breathing overlay on the page you are already on. No account.
 
 Aire is a small breathing break that sits on top of the tab you are working in. No sign-up, no feed, no cloud.
 
-Open it from the toolbar or with ⌘⇧A / Ctrl+Shift+A. Choose Calm, Box, or Unwind, pick a duration, and begin. A forest overlay guides inhale and exhale. Optional ambient sound stays on your machine.
+Open it from the toolbar or with ⌥⇧A / Alt+Shift+A. Choose Calm, Box, or Unwind, pick a duration, and begin. A forest overlay guides inhale and exhale. Optional ambient sound stays on your machine.
 
 Spanish and English. An optional greeting by name, stored only on your device. A two-hour reminder you can turn off.
 
@@ -74,7 +74,7 @@ Paste next to each permission in the dashboard:
 - **alarms** — Schedule the optional two-hour reminder.
 - **notifications** — Show that reminder. No other notifications.
 
-A tiny content script on http/https pages listens for **⌘⇧A / Ctrl+Shift+A** so the shortcut works even when Chrome would otherwise open tab search. It does not read the page.
+A tiny content script on http/https pages listens for **⌥⇧A / Alt+Shift+A**. It does not read the page.
 
 ---
 

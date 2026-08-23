@@ -8,7 +8,7 @@ export function isTyping(e: KeyboardEvent): boolean {
 }
 
 export function isOpenShortcut(e: KeyboardEvent): boolean {
-  const combo = (e.metaKey || e.ctrlKey) && e.shiftKey && !e.altKey;
+  const combo = e.altKey && e.shiftKey && !e.metaKey && !e.ctrlKey;
   if (!combo || e.repeat) return false;
-  return e.code === 'KeyA' || e.key.toLowerCase() === 'a';
+  return e.code === 'KeyA';
 }

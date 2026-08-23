@@ -15,7 +15,7 @@ npm run pack
 
 Then in Chrome: `chrome://extensions` → Developer mode → **Load unpacked** → choose the `dist` folder.
 
-Pin Aire in the toolbar. Open a normal https page (Gmail, Docs, Notion — not `chrome://` or the Web Store) and click the icon, or press **⌘⇧A** / **Ctrl+Shift+A**.
+Pin Aire in the toolbar. Open a normal https page (Gmail, Docs, Notion — not `chrome://` or the Web Store) and click the icon, or press **⌥⇧A** / **Alt+Shift+A**.
 
 You can change the shortcut in `chrome://extensions/shortcuts`.
 
