@@ -48,7 +48,7 @@ async function toggle(tab: chrome.tabs.Tab): Promise<void> {
   }
 
   const url = tab.url ?? '';
-  if (!url || BLOCKED.some((re) => re.test(url))) {
+  if (BLOCKED.some((re) => re.test(url))) {
     await openFallback();
     return;
   }
@@ -62,7 +62,6 @@ async function toggle(tab: chrome.tabs.Tab): Promise<void> {
     });
   } catch (error) {
     console.error('Aire: inject failed', error);
-    await openFallback();
   }
 }
 
@@ -103,20 +102,7 @@ chrome.runtime.onStartup.addListener(() => {
   void restoreReminder();
 });
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message?.type === 'AIRE_HOTKEY') {
-    const tab = sender.tab;
-    if (tab) void toggle(tab);
-    else {
-      void chrome.tabs.query({ active: true, lastFocusedWindow: true }).then((tabs) => {
-        const active = tabs[0];
-        if (active) void toggle(active);
-        else void openFallback();
-      });
-    }
-    sendResponse({ ok: true });
-    return true;
-  }
+chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message?.type === 'AIRE_REMINDER') {
     void setReminder(Boolean(message.on)).then(() => sendResponse({ ok: true }));
     return true;

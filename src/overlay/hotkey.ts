@@ -6,7 +6,7 @@ window.addEventListener(
     if (!isOpenShortcut(e) || isTyping(e)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    void chrome.runtime.sendMessage({ type: 'AIRE_HOTKEY' });
+    void import('./inject').then((mod) => mod.openAire());
   },
   true,
 );

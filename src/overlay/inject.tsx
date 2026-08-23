@@ -173,6 +173,10 @@ function boot(): void {
   };
 }
 
+export function openAire(): void {
+  boot();
+}
+
 if (!window.__AIRE_LISTENING__) {
   window.__AIRE_LISTENING__ = true;
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
