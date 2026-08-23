@@ -23,13 +23,9 @@ function breatheUrl(): string {
   return chrome.runtime.getURL('src/breathe.html');
 }
 
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-async function openFallback(): Promise<void> {
+function openFallback(): Promise<void> {
   const url = breatheUrl();
-  await chrome.tabs.create({ url });
+  return chrome.tabs.create({ url }).then(() => undefined);
 }
 
 async function sendToggle(tabId: number): Promise<boolean> {
@@ -67,15 +63,7 @@ async function toggle(tab: chrome.tabs.Tab): Promise<void> {
   } catch (error) {
     console.error('Aire: inject failed', error);
     await openFallback();
-    return;
   }
-
-  for (let i = 0; i < 12; i++) {
-    await delay(40);
-    if (await sendToggle(tab.id)) return;
-  }
-
-  await openFallback();
 }
 
 async function setReminder(on: boolean): Promise<void> {

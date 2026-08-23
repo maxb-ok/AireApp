@@ -188,4 +188,5 @@ if (!window.__AIRE_LISTENING__) {
     }
     return false;
   });
+  boot();
 }
