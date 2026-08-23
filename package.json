@@ -8,6 +8,7 @@
     "build": "vite build",
     "icons": "node scripts/make-icons.mjs",
     "pack": "npm run build && rm -f aire-chrome.zip && cd dist && zip -r ../aire-chrome.zip . -x '.vite/*' -x '*.DS_Store' -x '**/.DS_Store'",
+    "store-shots": "npm run build && node scripts/capture-store.mjs",
     "test": "vitest run"
   },
   "dependencies": {

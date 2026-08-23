@@ -1,0 +1,32 @@
+---
+description: Chrome Web Store listing quality — follow Google's listing, image, and policy guidance whenever Aire's store page, STORE.md, or privacy copy is edited.
+globs: STORE.md,PRIVACY.md,manifest.config.ts
+alwaysApply: true
+---
+
+# Chrome Web Store listing
+
+When writing or reviewing Aire's store listing, follow [Creating a great listing page](https://developer.chrome.com/docs/webstore/best-listing) and [Supplying images](https://developer.chrome.com/docs/webstore/images).
+
+## Text
+
+- **Title:** Aire. Short, unique, what it is. No keyword stuffing.
+- **Summary (≤132 chars):** One line of the real benefit. No “best/fastest”, no competitor names.
+- **Description:** First sentence = what it does. Then a short feature list. Accurate. No keyword spam ([policy](https://developer.chrome.com/docs/webstore/program-policies/spam)).
+- Localize EN and ES with the same features, not a different product.
+
+## Images (required vs featured)
+
+- Store icon: 128×128 PNG from the extension (artwork ~96×96, simple mark, no screenshot-in-icon).
+- Screenshots: **1280×800** (preferred) or 640×400, square corners, full bleed, no fake padding. Show the **real UI** on a normal https page. Provide **5** if possible: overlay on a site, home, session, patterns, Options.
+- Small promo tile **440×280** (required to be featured in many placements): brand, not a screenshot; little text; saturated color; works at half size.
+- Marquee **1400×560** (optional, required to be in the store marquee).
+
+## Trust fields
+
+- Privacy policy URL, homepage (GitHub), support (GitHub Issues).
+- Single purpose: breathing overlay on the current tab.
+- Justify only the permissions we use. No host access for all sites unless product truly needs it.
+- Category: Productivity. Content: Everyone. Free, public.
+
+Canonical paste copy lives in `STORE.md`.

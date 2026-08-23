@@ -8,6 +8,8 @@ import { nextStreak, type Prefs } from '../storage/prefs';
 
 const ACCENT = '#D9B08C';
 
+export type PreviewShot = 'home' | 'options' | 'session' | 'onboard' | 'patterns';
+
 function forestUrl(): string {
   return chrome.runtime?.getURL ? chrome.runtime.getURL('forest.png') : '/forest.png';
 }
@@ -65,19 +67,24 @@ export function OverlayApp({
   onPrefs,
   onClose,
   fallback,
+  previewShot,
 }: {
   prefs: Prefs;
   onPrefs: (patch: Partial<Prefs>) => void;
   onClose: () => void;
   fallback?: boolean;
+  previewShot?: PreviewShot;
 }) {
   const t = dictionaries[prefs.locale];
   const session = useBreathSession({ patternId: prefs.patternId, minutes: prefs.minutes });
   const counted = useRef(false);
   const skipPhaseCue = useRef(true);
-  const [optionsOpen, setOptionsOpen] = useState(false);
+  const [optionsOpen, setOptionsOpen] = useState(previewShot === 'options');
   const [draftName, setDraftName] = useState(prefs.name ?? '');
-  const phraseIndex = useMemo(() => pickPhraseIndex(prefs.locale), []);
+  const phraseIndex = useMemo(
+    () => (previewShot ? 0 : pickPhraseIndex(prefs.locale)),
+    [previewShot, prefs.locale],
+  );
   const phrase = t.phrases[phraseIndex % t.phrases.length];
   const named = Boolean(prefs.name);
   const ready = named || prefs.onboarded;
@@ -189,6 +196,13 @@ export function OverlayApp({
     session.start();
     if (prefs.sound) void startAmbient('idle');
   };
+
+  useEffect(() => {
+    if (previewShot === 'session') begin();
+    if (previewShot === 'patterns') setPattern('box');
+    // Capture harness only (`?shot=` on breathe.html).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [previewShot]);
 
   const unlockAudio = () => {
     if (prefs.sound) void startAmbient(session.screen === 'session' ? 'session' : 'idle');
