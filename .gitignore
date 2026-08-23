@@ -1,0 +1,10 @@
+node_modules
+dist
+aire-chrome.zip
+.DS_Store
+**/.DS_Store
+*.log
+brand/audio-original/
+brand/GPT-Forrest.png
+**/GPT Forrest.png
+

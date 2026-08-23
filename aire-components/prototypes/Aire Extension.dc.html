@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#08080B;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#9DB4FF;text-decoration:none}a:hover{color:#C6D2FF}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulseRing{0%,100%{opacity:.5}50%{opacity:.85}}
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+<div style="min-height:100vh;padding:56px 60px;display:flex;flex-direction:column;gap:56px;background:#08080B">
+
+<div style="display:flex;gap:48px;align-items:flex-start;flex-wrap:wrap">
+
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:rgba(255,255,255,.32);font-weight:600">Popup · 360×600 (clickable)</div>
+
+    <div style="width:520px;border-radius:14px;overflow:hidden;background:#0C0C10;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 100px rgba(0,0,0,.7)">
+      <div style="height:44px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#141419;border-bottom:1px solid rgba(255,255,255,.06)">
+        <div style="display:flex;gap:7px">
+          <span style="width:11px;height:11px;border-radius:50%;background:#37373E"></span>
+          <span style="width:11px;height:11px;border-radius:50%;background:#37373E"></span>
+          <span style="width:11px;height:11px;border-radius:50%;background:#37373E"></span>
+        </div>
+        <div style="flex:1;height:26px;border-radius:7px;background:#1D1D23;display:flex;align-items:center;padding:0 12px;font-size:12px;color:rgba(255,255,255,.3)">docs.google.com</div>
+        <div style="position:relative;width:26px;height:26px;border-radius:7px;background:#22222A;border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center">
+          <span style="width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.7)"></span>
+          <span style="position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:{{ accent }};color:#0B0B12;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ streak }}</span>
+        </div>
+      </div>
+
+      <div style="height:660px;position:relative;background:#0F0F14;display:flex;justify-content:flex-end;padding:12px 14px">
+        <div style="position:absolute;inset:0;opacity:.35;background:linear-gradient(180deg,#1A1A22,#0A0A0E)"></div>
+        <div style="position:relative;width:360px;height:600px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 70px rgba(0,0,0,.6)">
+          <div style="position:absolute;inset:0"><image-slot id="ext-popup-bg" shape="rect" src="uploads/GPT%20Forrest.png" placeholder="Foto de fondo"></image-slot></div>
+          <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,7,14,.45) 0%,rgba(6,7,14,.32) 40%,rgba(6,7,14,.75) 100%)"></div>
+
+          <div style="position:relative;height:100%;padding:16px;display:flex;flex-direction:column">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="display:flex;align-items:center;gap:9px">
+                <span style="width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center"><span style="width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.8)"></span></span>
+                <span style="font-size:14px;font-weight:600;color:#fff;letter-spacing:-.2px">Aire</span>
+              </span>
+              <span style="height:26px;display:flex;align-items:center;padding:0 10px;border-radius:8px;background:rgba(8,10,18,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16);font-size:11.5px;color:rgba(255,255,255,.7)">{{ streak }} days</span>
+            </div>
+
+            <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;animation:fadeUp .4s cubic-bezier(.22,1,.36,1) both">
+              <div style="padding:18px;border-radius:18px;background:rgba(8,10,18,.5);backdrop-filter:blur(26px) saturate(120%);-webkit-backdrop-filter:blur(26px) saturate(120%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:12px">
+                <div>
+                  <div style="font-size:21px;font-weight:600;color:#fff;letter-spacing:-.6px">{{ patternName }}</div>
+                  <div style="font-size:12.5px;color:rgba(255,255,255,.5);margin-top:4px">{{ minutesLabel }} · {{ rhythmLabel }}</div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:7px">
+                  <sc-for list="{{ patterns }}" as="p" hint-placeholder-count="3">
+                    <button onClick="{{ p.select }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:11px 13px;cursor:pointer;font-family:inherit;text-align:left;border-radius:12px;background:{{ p.bg }};border:1px solid {{ p.border }};transition:background .25s ease,border-color .25s ease">
+                      <span style="display:flex;align-items:center;gap:11px">
+                        <span style="width:8px;height:8px;flex:none;border-radius:50%;background:{{ p.dot }}"></span>
+                        <span style="font-size:14px;color:{{ p.fg }};font-weight:500;letter-spacing:-.2px">{{ p.name }}</span>
+                      </span>
+                      <span style="font-size:12.5px;color:{{ p.accent }};font-variant-numeric:tabular-nums">{{ p.rhythm }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+
+                <div style="display:flex;gap:7px">
+                  <sc-for list="{{ durations }}" as="d" hint-placeholder-count="4">
+                    <button onClick="{{ d.select }}" style="flex:1;height:36px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:500;color:{{ d.fg }};background:{{ d.bg }};border:1px solid {{ d.border }};transition:all .2s ease">{{ d.label }}</button>
+                  </sc-for>
+                </div>
+
+                <button onClick="{{ start }}" style="height:46px;width:100%;border:none;border-radius:12px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.2px;color:#0B0B12;background:#fff;transition:opacity .2s ease" style-hover="opacity:.9">Begin</button>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:rgba(255,255,255,.45)">
+                <span>Reminder every 2h · on</span>
+                <a href="#options">Options</a>
+              </div>
+            </div>
+            </sc-if>
+
+            <sc-if value="{{ isSession }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding-top:8px">
+              <div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative;width:100%">
+                <div style="position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.14)"></div>
+                <div style="position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(6,7,14,.45) 0%,rgba(6,7,14,0) 72%);animation:pulseRing 8s ease-in-out infinite"></div>
+                <div style="position:relative;width:190px;height:190px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(10,12,20,.42);backdrop-filter:blur(24px) saturate(120%);-webkit-backdrop-filter:blur(24px) saturate(120%);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 50px rgba(0,0,0,.45);transform:scale({{ orbScale }});transition:transform {{ orbTrans }} {{ orbEase }}">
+                  <span style="font-size:48px;font-weight:200;color:#fff;line-height:1;letter-spacing:-1.6px;font-variant-numeric:tabular-nums">{{ count }}</span>
+                  <span style="font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;color:rgba(255,255,255,.7)">{{ phaseLabel }}</span>
+                </div>
+              </div>
+              <div style="width:100%;height:3px;border-radius:2px;background:rgba(8,10,18,.55);overflow:hidden">
+                <div style="height:100%;width:{{ progressPct }};background:{{ accent }};transition:width 1s linear"></div>
+              </div>
+              <div style="width:100%;margin-top:12px;padding:12px 14px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;background:rgba(8,10,18,.5);backdrop-filter:blur(26px) saturate(120%);-webkit-backdrop-filter:blur(26px) saturate(120%);border:1px solid rgba(255,255,255,.16)">
+                <span style="display:flex;flex-direction:column;gap:2px">
+                  <span style="font-size:13.5px;color:#fff;font-weight:500">{{ patternName }}</span>
+                  <span style="font-size:11.5px;color:rgba(255,255,255,.45)">{{ remaining }} left · cycle {{ cycle }}</span>
+                </span>
+                <span style="display:flex;gap:7px">
+                  <button onClick="{{ togglePause }}" style="height:34px;padding:0 14px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:13px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)">{{ pauseLabel }}</button>
+                  <button onClick="{{ end }}" style="height:34px;padding:0 12px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:13px;color:rgba(255,255,255,.65);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)">End</button>
+                </span>
+              </div>
+            </div>
+            </sc-if>
+
+            <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both">
+              <div style="text-align:center">
+                <div style="font-size:13px;color:rgba(255,255,255,.5)">Session complete</div>
+                <div style="font-size:26px;font-weight:600;color:#fff;letter-spacing:-.8px;margin-top:5px">Nicely done.</div>
+              </div>
+              <div style="width:140px;height:140px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)">
+                <span style="font-size:42px;font-weight:200;color:#fff;line-height:1;letter-spacing:-1.6px">{{ doneMinutes }}</span>
+                <span style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55)">minutes</span>
+              </div>
+              <div style="width:100%;padding:2px 16px;border-radius:14px;background:rgba(8,10,18,.5);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.14)">
+                <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.09)">
+                  <span style="font-size:13px;color:rgba(255,255,255,.5)">Pattern</span><span style="font-size:13.5px;color:#fff;font-weight:500">{{ patternName }}</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:12px 0">
+                  <span style="font-size:13px;color:rgba(255,255,255,.5)">Streak</span><span style="font-size:13.5px;color:#fff;font-weight:500">{{ streak }} days</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;width:100%">
+                <button onClick="{{ goHome }}" style="flex:1;height:44px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:500;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)">Done</button>
+                <button onClick="{{ start }}" style="flex:1;height:44px;border:none;border-radius:12px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;color:#0B0B12;background:#fff">Again</button>
+              </div>
+            </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:22px">
+    <div style="font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:rgba(255,255,255,.32);font-weight:600">Estados sueltos</div>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="width:360px;height:340px;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 24px 60px rgba(0,0,0,.55)">
+        <div style="position:absolute;inset:0"><image-slot id="ext-signedout-bg" shape="rect" src="uploads/GPT%20Forrest.png" placeholder="Foto de fondo"></image-slot></div>
+        <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,7,14,.5),rgba(6,7,14,.8))"></div>
+        <div style="position:relative;height:100%;padding:18px;display:flex;flex-direction:column">
+          <span style="display:flex;align-items:center;gap:9px">
+            <span style="width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center"><span style="width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.8)"></span></span>
+            <span style="font-size:14px;font-weight:600;color:#fff;letter-spacing:-.2px">Aire</span>
+          </span>
+          <div style="flex:1"></div>
+          <div style="padding:18px;border-radius:18px;background:rgba(8,10,18,.55);backdrop-filter:blur(26px) saturate(120%);-webkit-backdrop-filter:blur(26px) saturate(120%);border:1px solid rgba(255,255,255,.16)">
+            <div style="font-size:17px;font-weight:600;color:#fff;letter-spacing:-.4px">Sign in to sync</div>
+            <div style="font-size:12.5px;color:rgba(255,255,255,.5);margin-top:6px;line-height:1.5">You can breathe without an account. Sign in on aire.app to keep your streak across devices.</div>
+            <div style="height:44px;border-radius:12px;margin-top:14px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#0B0B12;background:#fff">Open aire.app</div>
+            <div style="height:44px;border-radius:12px;margin-top:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)">Breathe without signing in</div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:rgba(255,255,255,.4)">Popup sin sesión</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="width:360px;border-radius:14px;padding:15px 16px;display:flex;gap:13px;align-items:flex-start;background:#1C1C22;border:1px solid rgba(255,255,255,.09);box-shadow:0 20px 50px rgba(0,0,0,.5)">
+        <div style="width:36px;height:36px;flex:none;border-radius:9px;background:#0F1A2E;display:flex;align-items:center;justify-content:center">
+          <span style="width:12px;height:12px;border-radius:50%;background:{{ accent }}"></span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <span style="font-size:13.5px;font-weight:600;color:#fff;letter-spacing:-.2px">Two hours at the desk</span>
+          <span style="font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.45">Three minutes of Calm and you're back. Your streak is at {{ streak }}.</span>
+          <span style="display:flex;gap:8px;margin-top:7px">
+            <span style="height:30px;padding:0 13px;border-radius:8px;display:flex;align-items:center;font-size:12.5px;font-weight:600;color:#0B0B12;background:#fff">Breathe now</span>
+            <span style="height:30px;padding:0 13px;border-radius:8px;display:flex;align-items:center;font-size:12.5px;color:rgba(255,255,255,.6);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)">Later</span>
+          </span>
+        </div>
+      </div>
+      <div style="font-size:12px;color:rgba(255,255,255,.4)">Notificación · recordatorio cada 2h</div>
+    </div>
+  </div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+  <div style="font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:rgba(255,255,255,.32);font-weight:600">New Tab override</div>
+  <div style="width:1180px;border-radius:14px;overflow:hidden;background:#0C0C10;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 100px rgba(0,0,0,.7)">
+    <div style="height:44px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#141419;border-bottom:1px solid rgba(255,255,255,.06)">
+      <div style="display:flex;gap:7px">
+        <span style="width:11px;height:11px;border-radius:50%;background:#37373E"></span>
+        <span style="width:11px;height:11px;border-radius:50%;background:#37373E"></span>
+        <span style="width:11px;height:11px;border-radius:50%;background:#37373E"></span>
+      </div>
+      <div style="flex:1;max-width:340px;margin:0 auto;height:26px;border-radius:7px;background:#1D1D23;display:flex;align-items:center;justify-content:center;font-size:12px;color:rgba(255,255,255,.3)">New Tab</div>
+      <div style="width:26px;height:26px;border-radius:7px;background:#22222A;border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center"><span style="width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.7)"></span></div>
+    </div>
+    <div style="height:660px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px">
+      <div style="position:absolute;inset:0"><image-slot id="ext-newtab-bg" shape="rect" src="uploads/GPT%20Forrest.png" placeholder="Foto de fondo"></image-slot></div>
+      <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,7,14,.38) 0%,rgba(6,7,14,.26) 45%,rgba(6,7,14,.7) 100%)"></div>
+
+      <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:34px">
+        <div style="text-align:center">
+          <div style="font-size:44px;font-weight:600;color:#fff;letter-spacing:-1.6px;text-shadow:0 2px 30px rgba(0,0,0,.5)">One breath before you go</div>
+          <div style="font-size:15px;color:rgba(255,255,255,.7);margin-top:10px;text-shadow:0 1px 12px rgba(0,0,0,.6)">{{ streak }}-day streak · {{ patternName }} for {{ minutesLabel }}</div>
+        </div>
+
+        <div style="display:flex;gap:10px;padding:12px;border-radius:20px;background:rgba(8,10,18,.45);backdrop-filter:blur(28px) saturate(120%);-webkit-backdrop-filter:blur(28px) saturate(120%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 28px 60px rgba(0,0,0,.45)">
+          <sc-for list="{{ patterns }}" as="p" hint-placeholder-count="3">
+            <button onClick="{{ p.select }}" style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:14px 18px;cursor:pointer;font-family:inherit;text-align:left;border-radius:14px;background:{{ p.bg }};border:1px solid {{ p.border }};transition:background .25s ease,border-color .25s ease">
+              <span style="font-size:15px;color:{{ p.fg }};font-weight:500;letter-spacing:-.2px">{{ p.name }}</span>
+              <span style="font-size:12.5px;color:{{ p.accent }};font-variant-numeric:tabular-nums">{{ p.rhythm }}</span>
+            </button>
+          </sc-for>
+          <div style="width:1px;background:rgba(255,255,255,.12);margin:6px 4px"></div>
+          <sc-for list="{{ durations }}" as="d" hint-placeholder-count="4">
+            <button onClick="{{ d.select }}" style="width:52px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:500;color:{{ d.fg }};background:{{ d.bg }};border:1px solid {{ d.border }};transition:all .2s ease">{{ d.label }}</button>
+          </sc-for>
+        </div>
+
+        <button onClick="{{ start }}" style="height:52px;padding:0 46px;border:none;border-radius:14px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:600;letter-spacing:-.2px;color:#0B0B12;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.35);transition:opacity .2s ease" style-hover="opacity:.9">Begin {{ minutesLabel }}</button>
+
+        <a href="#skip" style="font-size:13px;color:rgba(255,255,255,.6)">Skip to my tabs</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1300,&quot;height&quot;:900},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#D9B08C&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#D9B08C&quot;,&quot;#9DB4FF&quot;,&quot;#8FD6BD&quot;,&quot;#E4E4E7&quot;]},&quot;defaultMinutes&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:3,&quot;tsType&quot;:&quot;number&quot;,&quot;options&quot;:[1,3,5,10]}}">
+const PATTERNS = [
+  {id:'calm', name:'Calm', desc:'Longer exhale', rhythm:'4·6', steps:[['Inhale',4],['Exhale',6]]},
+  {id:'box', name:'Box', desc:'Even counts', rhythm:'4·4·4·4', steps:[['Inhale',4],['Hold',4],['Exhale',4],['Hold',4]]},
+  {id:'unwind', name:'Unwind', desc:'Before sleep', rhythm:'4·7·8', steps:[['Inhale',4],['Hold',7],['Exhale',8]]}
+];
+
+class Component extends DCLogic {
+  state = {screen:'home', pattern:'calm', minutes:3, stepIdx:0, count:0, elapsed:0, paused:false, cycle:1, completed:0, lastCycles:0};
+
+  get pattern(){ return PATTERNS.find(p => p.id === this.state.pattern) || PATTERNS[0]; }
+
+  componentDidMount(){
+    if (this.props.defaultMinutes) this.setState({minutes: this.props.defaultMinutes});
+    this.timer = setInterval(() => this.tick(), 1000);
+  }
+  componentWillUnmount(){ clearInterval(this.timer); }
+
+  tick(){
+    const s = this.state;
+    if (s.screen !== 'session' || s.paused) return;
+    const steps = this.pattern.steps;
+    const elapsed = s.elapsed + 1;
+    if (elapsed >= s.minutes * 60) { this.setState({screen:'done', elapsed, lastCycles:s.cycle, completed:s.completed + 1}); return; }
+    let count = s.count + 1, stepIdx = s.stepIdx, cycle = s.cycle;
+    if (count >= steps[stepIdx][1]) { count = 0; stepIdx = (stepIdx + 1) % steps.length; if (stepIdx === 0) cycle += 1; }
+    this.setState({elapsed, count, stepIdx, cycle});
+  }
+
+  start = () => this.setState({screen:'session', stepIdx:0, count:0, elapsed:0, cycle:1, paused:false});
+  end = () => this.setState(s => ({screen:'done', lastCycles:s.cycle, completed:s.completed + 1}));
+  goHome = () => this.setState({screen:'home'});
+  togglePause = () => this.setState(s => ({paused: !s.paused}));
+
+  renderVals(){
+    const s = this.state, accent = this.props.accentColor ?? '#D9B08C';
+    const p = this.pattern, step = p.steps[s.stepIdx], phase = step[0], len = step[1];
+    const inhaling = phase === 'Inhale';
+    const holdingFull = phase === 'Hold' && s.stepIdx === 1;
+    const secsLeft = Math.max(0, s.minutes * 60 - s.elapsed);
+
+    return {
+      isHome: s.screen === 'home', isSession: s.screen === 'session', isDone: s.screen === 'done',
+      accent, patternName: p.name, rhythmLabel: p.rhythm, cycle: s.cycle,
+      minutesLabel: s.minutes + ' minutes', doneMinutes: Math.max(1, Math.round(s.elapsed / 60)),
+      streak: 4 + s.completed,
+      progressPct: (100 * Math.min(1, s.elapsed / Math.max(1, s.minutes * 60))).toFixed(1) + '%',
+      patterns: PATTERNS.map(x => {
+        const on = x.id === s.pattern;
+        return {...x,
+          select: () => this.setState({pattern: x.id}),
+          fg: on ? '#fff' : 'rgba(255,255,255,.62)',
+          accent: on ? accent : 'rgba(255,255,255,.35)',
+          dot: on ? accent : 'rgba(255,255,255,.22)',
+          bg: on ? 'rgba(255,255,255,.11)' : 'rgba(255,255,255,.05)',
+          border: on ? 'rgba(255,255,255,.34)' : 'rgba(255,255,255,.12)'};
+      }),
+      durations: [1,3,5,10].map(m => {
+        const on = m === s.minutes;
+        return {label: m + 'm', select: () => this.setState({minutes: m}),
+          bg: on ? 'rgba(255,255,255,.14)' : 'rgba(255,255,255,.05)',
+          border: on ? 'rgba(255,255,255,.34)' : 'rgba(255,255,255,.12)',
+          fg: on ? '#fff' : 'rgba(255,255,255,.5)'};
+      }),
+      start: this.start, end: this.end, goHome: this.goHome, togglePause: this.togglePause,
+      phaseLabel: s.paused ? 'Paused' : phase,
+      count: Math.max(1, len - s.count),
+      orbScale: inhaling || holdingFull ? 1 : 0.66,
+      orbTrans: (s.paused ? 0.4 : (phase === 'Hold' ? 0.3 : len)) + 's',
+      orbEase: inhaling ? 'cubic-bezier(.33,0,.2,1)' : (phase === 'Hold' ? 'ease-out' : 'cubic-bezier(.5,0,.3,1)'),
+      remaining: Math.floor(secsLeft / 60) + ':' + String(secsLeft % 60).padStart(2,'0'),
+      pauseLabel: s.paused ? 'Resume' : 'Pause'
+    };
+  }
+}
+</script>
+</body>
+</html>
