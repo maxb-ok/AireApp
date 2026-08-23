@@ -34,7 +34,9 @@ Reload the extension on `chrome://extensions` after a rebuild, then refresh the 
 
 ## Chrome Web Store
 
-See [STORE.md](STORE.md) for listing copy, permission justifications, and the publish checklist. Privacy: [PRIVACY.md](PRIVACY.md).
+Privacy: [PRIVACY.md](PRIVACY.md) · Store listing notes: [STORE.md](STORE.md)
+
+Repository: [github.com/maxb-ok/AireApp](https://github.com/maxb-ok/AireApp)
 
 ## License
 

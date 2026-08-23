@@ -18,7 +18,7 @@ You must do the Google account steps yourself (one-time **USD 5** fee, 2-step ve
    - Options
 3. Optional promo tile: 440×280, forest + Aire mark.
 4. Host this privacy policy URL (GitHub blob URL after you push):
-   `https://github.com/<you>/AireApp/blob/main/PRIVACY.md`
+   `https://github.com/maxb-ok/AireApp/blob/main/PRIVACY.md`
 
 ---
 

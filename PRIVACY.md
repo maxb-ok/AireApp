@@ -39,4 +39,4 @@ If this policy changes, we will update the date above and the copy in this repos
 
 ## Contact
 
-Open an issue on the Aire GitHub repository, or email the publisher address listed on the Chrome Web Store listing.
+Open an issue at [github.com/maxb-ok/AireApp](https://github.com/maxb-ok/AireApp), or email the publisher address listed on the Chrome Web Store listing.
