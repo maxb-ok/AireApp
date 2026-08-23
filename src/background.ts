@@ -17,6 +17,8 @@ const BLOCKED = [
 const REMINDER_ALARM = 'aire-reminder';
 const REMINDER_MINUTES = 120;
 
+let lastToggleAt = 0;
+
 function breatheUrl(): string {
   return chrome.runtime.getURL('src/breathe.html');
 }
@@ -40,6 +42,10 @@ async function sendToggle(tabId: number): Promise<boolean> {
 }
 
 async function toggle(tab: chrome.tabs.Tab): Promise<void> {
+  const now = Date.now();
+  if (now - lastToggleAt < 320) return;
+  lastToggleAt = now;
+
   if (!tab.id) {
     await openFallback();
     return;
@@ -101,15 +107,6 @@ chrome.action.onClicked.addListener((tab) => {
   void toggle(tab);
 });
 
-chrome.commands.onCommand.addListener((command) => {
-  if (command !== 'toggle-aire') return;
-  void chrome.tabs.query({ active: true, lastFocusedWindow: true }).then((tabs) => {
-    const tab = tabs[0];
-    if (tab) void toggle(tab);
-    else void openFallback();
-  });
-});
-
 chrome.runtime.onInstalled.addListener(() => {
   void restoreReminder();
 });
@@ -118,7 +115,20 @@ chrome.runtime.onStartup.addListener(() => {
   void restoreReminder();
 });
 
-chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message?.type === 'AIRE_HOTKEY') {
+    const tab = sender.tab;
+    if (tab) void toggle(tab);
+    else {
+      void chrome.tabs.query({ active: true, lastFocusedWindow: true }).then((tabs) => {
+        const active = tabs[0];
+        if (active) void toggle(active);
+        else void openFallback();
+      });
+    }
+    sendResponse({ ok: true });
+    return true;
+  }
   if (message?.type === 'AIRE_REMINDER') {
     void setReminder(Boolean(message.on)).then(() => sendResponse({ ok: true }));
     return true;

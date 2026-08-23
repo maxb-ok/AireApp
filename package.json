@@ -1,13 +1,14 @@
 {
   "name": "aire",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build",
     "icons": "node scripts/make-icons.mjs",
-    "pack": "npm run build && rm -f aire-chrome.zip && cd dist && zip -r ../aire-chrome.zip . -x '.vite/*' -x '*.DS_Store' -x '**/.DS_Store'"
+    "pack": "npm run build && rm -f aire-chrome.zip && cd dist && zip -r ../aire-chrome.zip . -x '.vite/*' -x '*.DS_Store' -x '**/.DS_Store'",
+    "test": "vitest run"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -20,6 +21,7 @@
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",
     "typescript": "^5.7.3",
-    "vite": "^5.4.14"
+    "vite": "^5.4.14",
+    "vitest": "^4.1.11"
   }
 }

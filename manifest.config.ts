@@ -3,7 +3,7 @@ import { defineManifest } from '@crxjs/vite-plugin';
 export default defineManifest({
   manifest_version: 3,
   name: 'Aire',
-  version: '1.0.0',
+  version: '1.0.1',
   description: 'A calm breathing overlay on the page you are on. No account needed.',
   action: {
     default_title: 'Aire',
@@ -25,7 +25,7 @@ export default defineManifest({
     type: 'module',
   },
   commands: {
-    'toggle-aire': {
+    _execute_action: {
       suggested_key: {
         default: 'Ctrl+Shift+A',
         mac: 'Command+Shift+A',
@@ -34,6 +34,13 @@ export default defineManifest({
     },
   },
   permissions: ['activeTab', 'scripting', 'storage', 'alarms', 'notifications'],
+  content_scripts: [
+    {
+      matches: ['http://*/*', 'https://*/*'],
+      js: ['src/overlay/hotkey.ts'],
+      run_at: 'document_start',
+    },
+  ],
   web_accessible_resources: [
     {
       resources: ['src/breathe.html', 'forest.png', 'audio/*', 'icons/*', 'assets/*'],

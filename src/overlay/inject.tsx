@@ -54,7 +54,6 @@ declare global {
   interface Window {
     __AIRE__?: Bridge;
     __AIRE_LISTENING__?: boolean;
-    __AIRE_HOTKEY__?: boolean;
   }
 }
 
@@ -62,15 +61,6 @@ let lastToggleAt = 0;
 
 function destroy(): void {
   window.__AIRE__?.destroy();
-}
-
-function isTyping(e: KeyboardEvent): boolean {
-  return e.composedPath().some((node) => {
-    if (!(node instanceof HTMLElement)) return false;
-    const tag = node.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
-    return node.isContentEditable;
-  });
 }
 
 function boot(): void {
@@ -198,21 +188,4 @@ if (!window.__AIRE_LISTENING__) {
     }
     return false;
   });
-}
-
-if (!window.__AIRE_HOTKEY__) {
-  window.__AIRE_HOTKEY__ = true;
-  window.addEventListener(
-    'keydown',
-    (e) => {
-      const combo = (e.metaKey || e.ctrlKey) && e.shiftKey && !e.altKey;
-      if (!combo || e.repeat) return;
-      if (e.code !== 'KeyA' && e.key.toLowerCase() !== 'a') return;
-      if (isTyping(e)) return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      boot();
-    },
-    true,
-  );
 }

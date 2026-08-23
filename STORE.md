@@ -69,12 +69,12 @@ Yes — only locally. Optional display name, language, pattern, duration, sound,
 Paste next to each permission in the dashboard:
 
 - **activeTab** — Access the current tab only after the user clicks Aire or uses the shortcut, so the overlay can appear on that page.
-- **scripting** — Inject the overlay UI into that tab. Aire does not run a content script on every site in the background.
+- **scripting** — Inject the overlay UI into that tab. Aire does not run the overlay on every site in the background.
 - **storage** — Save name, language, pattern, sound, reminder, and streak on the device (`chrome.storage.local`).
 - **alarms** — Schedule the optional two-hour reminder.
 - **notifications** — Show that reminder. No other notifications.
 
-Aire does **not** request host permissions for all websites.
+A tiny content script on http/https pages listens for **⌘⇧A / Ctrl+Shift+A** so the shortcut works even when Chrome would otherwise open tab search. It does not read the page.
 
 ---
 
