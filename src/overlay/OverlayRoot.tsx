@@ -4,11 +4,9 @@ import { loadPrefs, savePrefs, type Prefs } from '../storage/prefs';
 
 export function OverlayRoot({
   onClose,
-  fallback,
   previewShot,
 }: {
   onClose: () => void;
-  fallback?: boolean;
   previewShot?: PreviewShot;
 }) {
   const [prefs, setPrefs] = useState<Prefs | null>(null);
@@ -35,7 +33,6 @@ export function OverlayRoot({
       prefs={prefs}
       onPrefs={onPrefs}
       onClose={onClose}
-      fallback={fallback}
       previewShot={previewShot}
     />
   );

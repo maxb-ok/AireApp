@@ -1,67 +1,27 @@
-import overlayScript from './overlay/inject?script';
 import { loadPrefs } from './storage/prefs';
-
-function scriptFile(path: string): string {
-  return path.replace(/^\//, '');
-}
-
-const BLOCKED = [
-  /^chrome:\/\//i,
-  /^chrome-extension:\/\//i,
-  /^edge:\/\//i,
-  /^about:/i,
-  /^https:\/\/chrome\.google\.com\/webstore/i,
-  /^https:\/\/chromewebstore\.google\.com/i,
-];
 
 const REMINDER_ALARM = 'aire-reminder';
 const REMINDER_MINUTES = 120;
 
-let lastToggleAt = 0;
+void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
 
-function breatheUrl(): string {
-  return chrome.runtime.getURL('src/breathe.html');
+async function openPanel(windowId?: number): Promise<void> {
+  const id = windowId ?? (await chrome.windows.getLastFocused()).id;
+  if (id == null) return;
+  await chrome.sidePanel.open({ windowId: id });
 }
 
-function openFallback(): Promise<void> {
-  const url = breatheUrl();
-  return chrome.tabs.create({ url }).then(() => undefined);
-}
-
-async function sendToggle(tabId: number): Promise<boolean> {
+async function closePanel(windowId?: number): Promise<void> {
+  const panel = chrome.sidePanel as typeof chrome.sidePanel & {
+    close?: (options: { windowId?: number; tabId?: number }) => Promise<void>;
+  };
+  if (typeof panel.close !== 'function') return;
   try {
-    const res = await chrome.tabs.sendMessage(tabId, { type: 'AIRE_TOGGLE' });
-    return Boolean(res && res.ok);
+    const id = windowId ?? (await chrome.windows.getLastFocused()).id;
+    if (id == null) return;
+    await panel.close({ windowId: id });
   } catch {
-    return false;
-  }
-}
-
-async function toggle(tab: chrome.tabs.Tab): Promise<void> {
-  const now = Date.now();
-  if (now - lastToggleAt < 320) return;
-  lastToggleAt = now;
-
-  if (!tab.id) {
-    await openFallback();
-    return;
-  }
-
-  const url = tab.url ?? '';
-  if (BLOCKED.some((re) => re.test(url))) {
-    await openFallback();
-    return;
-  }
-
-  if (await sendToggle(tab.id)) return;
-
-  try {
-    await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      files: [scriptFile(overlayScript)],
-    });
-  } catch (error) {
-    console.error('Aire: inject failed', error);
+    /* already closed or unsupported */
   }
 }
 
@@ -90,10 +50,6 @@ async function showReminder(): Promise<void> {
   });
 }
 
-chrome.action.onClicked.addListener((tab) => {
-  void toggle(tab);
-});
-
 chrome.runtime.onInstalled.addListener(() => {
   void restoreReminder();
 });
@@ -102,9 +58,13 @@ chrome.runtime.onStartup.addListener(() => {
   void restoreReminder();
 });
 
-chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type === 'AIRE_REMINDER') {
     void setReminder(Boolean(message.on)).then(() => sendResponse({ ok: true }));
+    return true;
+  }
+  if (message?.type === 'AIRE_CLOSE') {
+    void closePanel(sender.tab?.windowId).then(() => sendResponse({ ok: true }));
     return true;
   }
   return false;
@@ -118,9 +78,5 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 chrome.notifications.onClicked.addListener((id) => {
   if (id !== 'aire-reminder') return;
   void chrome.notifications.clear(id);
-  void chrome.tabs.query({ active: true, lastFocusedWindow: true }).then((tabs) => {
-    const tab = tabs[0];
-    if (tab) void toggle(tab);
-    else void openFallback();
-  });
+  void openPanel();
 });

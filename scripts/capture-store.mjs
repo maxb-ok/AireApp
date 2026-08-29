@@ -24,7 +24,7 @@ const MIME = {
 };
 
 const shots = [
-  { file: '01-overlay-on-page.png', url: '/stage.html?shot=home', w: 1280, h: 800, wait: 1400 },
+  { file: '01-panel-on-page.png', url: '/stage.html?shot=home', w: 1280, h: 800, wait: 1400 },
   { file: '02-home.png', url: '/stage.html?shot=home', w: 1280, h: 800, wait: 1400 },
   { file: '03-patterns.png', url: '/stage.html?shot=patterns', w: 1280, h: 800, wait: 1400 },
   { file: '04-session.png', url: '/stage.html?shot=session', w: 1280, h: 800, wait: 5400 },

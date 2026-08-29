@@ -58,6 +58,7 @@
         height: 752px;
         overflow: hidden;
         background: #f8f9fa;
+        margin-right: 380px;
       }
       .sheet {
         width: 816px;
@@ -89,33 +90,20 @@
       }
       .aire {
         position: absolute;
-        top: 16px;
-        right: 16px;
-        width: 420px;
-        height: 700px;
+        top: 48px;
+        right: 0;
+        bottom: 0;
+        width: 380px;
+        height: auto;
         border: 0;
-        border-radius: 20px;
+        border-left: 1px solid rgba(0, 0, 0, 0.12);
+        border-radius: 0;
         background: transparent;
         z-index: 3;
-        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
-      }
-      .veil {
-        display: none;
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-        pointer-events: none;
-        background: linear-gradient(180deg, rgba(6, 7, 14, 0.22) 0%, rgba(6, 7, 14, 0.38) 100%);
-        backdrop-filter: blur(7px) saturate(70%);
-        -webkit-backdrop-filter: blur(7px) saturate(70%);
-      }
-      body.session .veil {
-        display: block;
       }
     </style>
   </head>
   <body>
-    <div class="veil"></div>
     <div class="bar">
       <div class="doc-icon"></div>
       <div class="title">Team notes</div>
@@ -126,8 +114,8 @@
         <div class="kicker">Tuesday · Working notes</div>
         <h1>What we still owe this week</h1>
         <p>
-          Finish the listing copy, check the overlay on a normal https page, and make sure the
-          shortcut still opens on the tab you are already in.
+          Finish the listing copy, check the panel on a normal https page, and make sure the
+          shortcut still opens beside the tab you are already in.
         </p>
         <p>
           The breathing session is three minutes. No account. Nothing leaves the machine. After
@@ -139,7 +127,6 @@
     <iframe id="aire" class="aire" title="Aire"></iframe>
     <script>
       const shot = new URLSearchParams(location.search).get('shot') || 'home';
-      if (shot === 'session') document.body.classList.add('session');
       document.getElementById('aire').src = '/src/breathe.html?shot=' + encodeURIComponent(shot);
     </script>
   </body>

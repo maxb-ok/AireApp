@@ -26,7 +26,6 @@ export type Dictionary = {
   soundOn: string;
   soundOff: string;
   close: string;
-  fallbackHint: string;
   reminderOn: string;
   reminderOff: string;
   options: string;
@@ -68,7 +67,6 @@ const en: Dictionary = {
   soundOn: 'Sound on',
   soundOff: 'Sound off',
   close: 'Close',
-  fallbackHint: 'Chrome can’t place Aire on this page. Breathe here instead.',
   reminderOn: 'Reminder every 2h · on',
   reminderOff: 'Reminder every 2h · off',
   options: 'Options',
@@ -135,7 +133,6 @@ const es: Dictionary = {
   soundOn: 'Sonido activado',
   soundOff: 'Sonido apagado',
   close: 'Cerrar',
-  fallbackHint: 'Chrome no puede poner Aire sobre esta página. Respirá acá.',
   reminderOn: 'Recordatorio cada 2h · sí',
   reminderOff: 'Recordatorio cada 2h · no',
   options: 'Opciones',

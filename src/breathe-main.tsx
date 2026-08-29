@@ -26,14 +26,8 @@ if (previewShot) {
 
 const style = document.createElement('style');
 style.textContent = `${css}
-html, body, #root { margin: 0; height: 100%; background: ${previewShot ? 'transparent' : '#08080B'}; }
-#root {
-  min-height: 100%;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-  padding: ${previewShot ? '0' : '16px'};
-}
+html, body, #root { margin: 0; height: 100%; background: ${previewShot ? 'transparent' : '#08080B'}; overflow: hidden; }
+#root { min-height: 100%; height: 100%; }
 `;
 document.head.appendChild(style);
 
@@ -41,9 +35,10 @@ const root = document.getElementById('root');
 if (root) {
   createRoot(root).render(
     <OverlayRoot
-      fallback={!previewShot}
       previewShot={previewShot}
-      onClose={() => window.close()}
+      onClose={() => {
+        void chrome.runtime?.sendMessage?.({ type: 'AIRE_CLOSE' }).catch(() => window.close());
+      }}
     />,
   );
 }

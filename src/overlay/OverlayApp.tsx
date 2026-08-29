@@ -66,13 +66,11 @@ export function OverlayApp({
   prefs,
   onPrefs,
   onClose,
-  fallback,
   previewShot,
 }: {
   prefs: Prefs;
   onPrefs: (patch: Partial<Prefs>) => void;
   onClose: () => void;
-  fallback?: boolean;
   previewShot?: PreviewShot;
 }) {
   const t = dictionaries[prefs.locale];
@@ -107,14 +105,6 @@ export function OverlayApp({
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
   }, [onClose, optionsOpen]);
-
-  useEffect(() => {
-    const hush = session.screen === 'prep' || session.screen === 'session' || session.screen === 'ending';
-    const ms = session.screen === 'prep' ? 3000 : hush ? 280 : 700;
-    window.__AIRE__?.setVeil(hush, ms);
-  }, [session.screen]);
-
-  useEffect(() => () => window.__AIRE__?.setVeil(false, 400), []);
 
   useEffect(() => {
     if (!prefs.sound) {
@@ -272,7 +262,6 @@ export function OverlayApp({
           {session.screen === 'home' && ready && !optionsOpen && (
             <div className="aire-home">
               <div className="aire-welcome">
-                {fallback && <p className="aire-hint">{t.fallbackHint}</p>}
                 {named && <p className="aire-phrase">{hello}</p>}
                 <p className="aire-phrase">{phrase}</p>
               </div>

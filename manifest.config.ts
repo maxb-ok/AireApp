@@ -3,8 +3,8 @@ import { defineManifest } from '@crxjs/vite-plugin';
 export default defineManifest({
   manifest_version: 3,
   name: 'Aire',
-  version: '1.0.4',
-  description: 'A calm breathing overlay on the page you are on. No account needed.',
+  version: '1.1.0',
+  description: 'A calm breathing panel beside the page you are on. No account needed.',
   action: {
     default_title: 'Aire',
     default_icon: {
@@ -33,19 +33,8 @@ export default defineManifest({
       description: 'Open Aire',
     },
   },
-  permissions: ['activeTab', 'scripting', 'storage', 'alarms', 'notifications'],
-  content_scripts: [
-    {
-      matches: ['http://*/*', 'https://*/*'],
-      js: ['src/overlay/hotkey.ts'],
-      run_at: 'document_start',
-    },
-  ],
-  web_accessible_resources: [
-    {
-      resources: ['src/breathe.html', 'forest.png', 'audio/*', 'icons/*', 'assets/*'],
-      matches: ['http://*/*', 'https://*/*'],
-      use_dynamic_url: false,
-    },
-  ],
+  permissions: ['sidePanel', 'storage', 'alarms', 'notifications'],
+  side_panel: {
+    default_path: 'src/breathe.html',
+  },
 });

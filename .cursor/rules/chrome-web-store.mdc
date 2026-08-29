@@ -18,14 +18,14 @@ When writing or reviewing Aire's store listing, follow [Creating a great listing
 ## Images (required vs featured)
 
 - Store icon: 128×128 PNG from the extension (artwork ~96×96, simple mark, no screenshot-in-icon).
-- Screenshots: **1280×800** (preferred) or 640×400, square corners, full bleed, no fake padding. Show the **real UI** on a normal https page. Provide **5** if possible: overlay on a site, home, session, patterns, Options.
+- Screenshots: **1280×800** (preferred) or 640×400, square corners, full bleed, no fake padding. Show the **real UI** on a normal https page. Provide **5** if possible: panel beside a site, home, session, patterns, Options.
 - Small promo tile **440×280** (required to be featured in many placements): brand, not a screenshot; little text; saturated color; works at half size.
 - Marquee **1400×560** (optional, required to be in the store marquee).
 
 ## Trust fields
 
 - Privacy policy URL, homepage (GitHub), support (GitHub Issues).
-- Single purpose: breathing overlay on the current tab.
+- Single purpose: breathing side panel beside the current tab.
 - Justify only the permissions we use. No host access for all sites unless product truly needs it.
 - Category: Productivity. Content: Everyone. Free, public.
 
